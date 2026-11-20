@@ -6,6 +6,14 @@ import { Tag as TagIcon } from "lucide-react";
 export const metadata: Metadata = {
   title: "Tags | E. Ndeze Bonheur",
   description: "Browse articles, posts, and projects across technical topics and domains.",
+  alternates: {
+    canonical: "/tags",
+  },
+  openGraph: {
+    title: "Tags | E. Ndeze Bonheur",
+    description: "Browse articles, posts, and projects across technical topics and domains.",
+    url: "/tags",
+  },
 };
 
 export default function TagsPage() {

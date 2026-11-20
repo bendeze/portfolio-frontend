@@ -23,6 +23,14 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
   return {
     title: `Tag: #${decodedTag} | E. Ndeze Bonheur`,
     description: `All technical publications, posts, and projects tagged with #${decodedTag}.`,
+    alternates: {
+      canonical: `/tags/${encodeURIComponent(decodedTag)}`,
+    },
+    openGraph: {
+      title: `Tag: #${decodedTag} | E. Ndeze Bonheur`,
+      description: `All technical publications, posts, and projects tagged with #${decodedTag}.`,
+      url: `/tags/${encodeURIComponent(decodedTag)}`,
+    },
   };
 }
 

@@ -12,19 +12,67 @@ import { Toaster } from "@/components/ui/sonner";
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 
 import { Analytics } from "@vercel/analytics/next";
+import { siteConfig } from "@/config/site";
+import { JsonLdPerson } from "@/components/seo";
 
 export const metadata: Metadata = {
-  title: "E. Ndeze Bonheur | Backend & Network Engineer",
-  description: "Network architecture, BGP routing, eBPF telemetry, and high-performance backend systems publication.",
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: siteConfig.title,
+    template: "%s | E. Ndeze Bonheur",
+  },
+  description: siteConfig.description,
+  keywords: siteConfig.keywords,
+  authors: [{ name: siteConfig.fullName, url: siteConfig.url }],
+  creator: siteConfig.fullName,
+  publisher: siteConfig.fullName,
+  alternates: {
+    canonical: "/",
+    types: {
+      "application/rss+xml": "/rss.xml",
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: siteConfig.url,
+    title: siteConfig.title,
+    description: siteConfig.description,
+    siteName: siteConfig.name,
+    images: [
+      {
+        url: "/profile.png",
+        width: 800,
+        height: 800,
+        alt: siteConfig.title,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.description,
+    creator: siteConfig.author.handle,
+    images: ["/profile.png"],
+  },
   icons: {
     icon: "/profile.png",
     shortcut: "/profile.png",
     apple: "/profile.png",
   },
-  alternates: {
-    types: {
-      "application/rss+xml": "/rss.xml",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "google-site-verification-placeholder",
   },
 };
 
@@ -53,6 +101,7 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-screen bg-background text-foreground font-sans antialiased overflow-x-hidden selection:bg-[#ebcb00] selection:text-black"
       >
+        <JsonLdPerson />
         <NuqsAdapter>
           <Providers>
             <ThemeProvider

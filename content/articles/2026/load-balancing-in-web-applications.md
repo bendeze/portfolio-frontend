@@ -4,7 +4,7 @@ publishedAt: "2026-11-20"
 modifiedAt: "2026-11-20"
 description: "An architectural deep dive into distributing traffic across web servers, caching layers, database clusters, and internal microservices using modern load balancing and reverse proxy patterns."
 tags: ["load-balancing", "architecture", "backend", "system-design", "nginx", "databases", "devops"]
-draft: true
+draft: false
 ogImage: "/images/articles/load-balancing-in-web-applications.png"
 ---
 

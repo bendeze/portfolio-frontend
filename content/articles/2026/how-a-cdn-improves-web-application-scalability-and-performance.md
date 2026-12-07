@@ -4,7 +4,7 @@ publishedAt: "2026-11-20"
 modifiedAt: "2026-11-20"
 description: "An architectural guide exploring how Content Delivery Networks (CDNs) distribute static assets, reduce origin server workload, mitigate network latency, and decouple static delivery from application compute."
 tags: ["cdn", "architecture", "scalability", "networking", "django", "web-performance", "system-design"]
-draft: true
+draft: false
 ogImage: "/images/articles/how-a-cdn-improves-web-application-scalability-and-performance.png"
 ---
 
